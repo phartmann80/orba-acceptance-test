@@ -1,5 +1,8 @@
 function chunk(array, size) {
-  if (!Array.isArray(array) || size <= 0) return [];
+  if (!Number.isInteger(size) || size <= 0) {
+    throw new TypeError('size must be a positive integer');
+  }
+  if (!Array.isArray(array)) return [];
   const result = [];
   for (let i = 0; i < array.length; i += size) {
     result.push(array.slice(i, i + size));

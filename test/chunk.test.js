@@ -10,8 +10,8 @@ test('size larger than array', () => {
   assert.deepStrictEqual(chunk([1,2,3], 5), [[1,2,3]]);
 });
 
-test('size zero returns empty', () => {
-  assert.deepStrictEqual(chunk([1,2,3], 0), []);
+test('size zero throws TypeError', () => {
+  assert.throws(() => chunk([1,2,3], 0), { name: 'TypeError' });
 });
 
 test('non-array input returns empty', () => {
